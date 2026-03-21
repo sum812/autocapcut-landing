@@ -391,6 +391,7 @@ function PaymentModal({
   const [error, setError] = useState("");
   const [qrData, setQrData] = useState<QrData | null>(null);
   const [resendState, setResendState] = useState<"idle" | "loading" | "done">("idle");
+  const [resendVisible, setResendVisible] = useState(false);
   const planLabel = tr.plans[["monthly", "6months", "lifetime"].indexOf(plan)]?.title ?? plan;
 
   async function handleResend() {
@@ -421,6 +422,8 @@ function PaymentModal({
       const data = await resp.json() as QrData & { error?: string };
       if (data.qr_url) {
         setQrData(data);
+        // Hiện nút resend sau 2 phút — đủ thời gian để webhook xử lý
+        setTimeout(() => setResendVisible(true), 2 * 60 * 1000);
       } else {
         setError(data.error ?? "Có lỗi xảy ra, vui lòng thử lại.");
       }
@@ -485,21 +488,23 @@ function PaymentModal({
               Sau khi thanh toán, license key gửi đến <span className="font-medium text-gray-700">{email}</span> trong vài phút.
             </p>
 
-            {/* Resend license */}
-            <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 p-3 text-center">
-              <p className="text-xs text-gray-500 mb-2">Đã thanh toán nhưng chưa nhận được email?</p>
-              {resendState === "done" ? (
-                <p className="text-xs font-semibold text-teal-600">✓ Đã gửi lại! Kiểm tra cả thư mục Spam.</p>
-              ) : (
-                <button
-                  onClick={handleResend}
-                  disabled={resendState === "loading"}
-                  className="text-xs font-semibold text-teal-600 hover:underline disabled:opacity-60"
-                >
-                  {resendState === "loading" ? "Đang gửi lại..." : "Gửi lại license key →"}
-                </button>
-              )}
-            </div>
+            {/* Resend license — chỉ hiện sau 2 phút để tránh click trước khi thanh toán */}
+            {resendVisible && (
+              <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 p-3 text-center">
+                <p className="text-xs text-gray-500 mb-2">Đã thanh toán nhưng chưa nhận được email?</p>
+                {resendState === "done" ? (
+                  <p className="text-xs font-semibold text-teal-600">✓ Đã gửi lại! Kiểm tra cả thư mục Spam.</p>
+                ) : (
+                  <button
+                    onClick={handleResend}
+                    disabled={resendState === "loading"}
+                    className="text-xs font-semibold text-teal-600 hover:underline disabled:opacity-60"
+                  >
+                    {resendState === "loading" ? "Đang gửi lại..." : "Gửi lại license key →"}
+                  </button>
+                )}
+              </div>
+            )}
           </>
         )}
         <button onClick={onClose} className="mt-4 w-full text-center text-xs text-gray-400 hover:text-gray-600">
