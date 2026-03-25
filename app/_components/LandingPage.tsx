@@ -4,9 +4,7 @@ import { useState } from "react";
 import type { Lang, Translations } from "../../lib/translations";
 
 const API_BASE = "https://api.aicoachtools.com/api/v1";
-const APP_VERSION = "1.0.0";
-const DOWNLOAD_URL = `https://github.com/sum812/autocapcut/releases/latest/download/AutoCapcut_${APP_VERSION}_x64-setup.exe`;
-const GITHUB_RELEASE = DOWNLOAD_URL;
+const GITHUB_RELEASE = "https://github.com/sum812/autocapcut/releases/latest/download/AutoCapcut-setup.exe";
 
 type Plan = "monthly" | "6months" | "lifetime";
 
@@ -18,9 +16,9 @@ export default function LandingPage({ tr, lang }: { tr: Translations; lang: Lang
     <div className="min-h-screen bg-white text-gray-900">
       <Nav tr={tr.nav} otherLang={otherLang} otherHref={otherHref} />
       <Hero tr={tr.hero} />
+      <ToolsHub tr={tr.toolsHub} />
       <Features tr={tr.features} />
       <HowItWorks tr={tr.howItWorks} />
-      <ToolsHub tr={tr.toolsHub} />
       <Pricing tr={tr.pricing} />
       <FAQ tr={tr.faq} />
       <Footer tr={tr.footer} />
@@ -54,7 +52,7 @@ function Nav({
 
         {/* Nav links */}
         <nav className="hidden items-center gap-8 text-sm font-medium text-gray-600 sm:flex">
-          <a href="#features" className="hover:text-teal-600 transition-colors">{tr.features}</a>
+          <a href="#autocapcut" className="hover:text-teal-600 transition-colors">{tr.features}</a>
           <a href="#tools" className="hover:text-teal-600 transition-colors">{tr.tools}</a>
           <a href="#pricing" className="hover:text-teal-600 transition-colors">{tr.pricing}</a>
           <a href="#faq" className="hover:text-teal-600 transition-colors">FAQ</a>
@@ -111,12 +109,10 @@ function Hero({ tr }: { tr: Translations["hero"] }) {
 
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
-            href={GITHUB_RELEASE}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#tools"
             className="inline-flex items-center gap-2 rounded-full bg-teal-600 px-8 py-3.5 text-base font-semibold text-white hover:bg-teal-500 transition-colors shadow-md shadow-teal-100"
           >
-            <DownloadIcon />
+            <ToolsIcon />
             {tr.ctaDownload}
           </a>
           <a
@@ -143,10 +139,10 @@ function Hero({ tr }: { tr: Translations["hero"] }) {
   );
 }
 
-function DownloadIcon() {
+function ToolsIcon() {
   return (
     <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-      <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
+      <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
     </svg>
   );
 }
@@ -155,7 +151,7 @@ function DownloadIcon() {
 
 function Features({ tr }: { tr: Translations["features"] }) {
   return (
-    <section id="features" className="py-24">
+    <section id="autocapcut" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-14 text-center">
           <span className="mb-3 inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-600">
@@ -243,6 +239,43 @@ function ToolsHub({ tr }: { tr: Translations["toolsHub"] }) {
             <p className="mb-4 flex-1 text-sm text-gray-500 leading-relaxed">{tr.autocapcutDesc}</p>
             <div className="flex items-center gap-1.5 text-sm font-semibold text-teal-600 group-hover:gap-2.5 transition-all">
               {tr.viewDetail} <span>→</span>
+            </div>
+          </a>
+
+          {/* AutoMeta — available */}
+          <a
+            href="https://autometa.aicoachtools.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex flex-col rounded-2xl border-2 border-violet-500 bg-white p-6 shadow-md hover:shadow-lg transition-all"
+          >
+            <span className="absolute -top-3 left-5 rounded-full bg-violet-600 px-3 py-0.5 text-xs font-semibold text-white">
+              {tr.autoMetaLabel}
+            </span>
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-600 text-2xl text-white font-bold">
+              ✦
+            </div>
+            <h3 className="mb-1.5 font-bold text-gray-900">AutoMeta</h3>
+            <p className="mb-4 flex-1 text-sm text-gray-500 leading-relaxed">{tr.autoMetaDesc}</p>
+            <div className="flex items-center gap-1.5 text-sm font-semibold text-violet-600 group-hover:gap-2.5 transition-all">
+              {tr.autoMetaCta} <span>→</span>
+            </div>
+          </a>
+
+          {/* AutoSRT — available */}
+          <a
+            href="https://autosrt.aicoachtools.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:border-emerald-200 hover:shadow-md transition-all"
+          >
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-xl font-bold shadow-md shadow-emerald-100">
+              ⟨/⟩
+            </div>
+            <h3 className="mb-1.5 font-bold text-gray-900">AutoSRT</h3>
+            <p className="mb-4 flex-1 text-sm text-gray-500 leading-relaxed">{tr.autoSrtDesc}</p>
+            <div className="flex items-center gap-1.5 text-sm font-semibold text-emerald-600 group-hover:gap-2.5 transition-all">
+              {tr.autoSrtCta} <span>→</span>
             </div>
           </a>
 
